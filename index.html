@@ -3,70 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Islamic Search Engine</title>
-    <style>
-        :root {
-            --primary-color: #2c5e3b;
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-            line-height: 1.6;
-        }
-        h1 {
-            text-align: center;
-            color: var(--primary-color);
-            margin-bottom: 2rem;
-        }
-        .search-container {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 2rem;
-        }
-        input[type="text"] {
-            flex: 1;
-            padding: 15px;
-            font-size: 1.1rem;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        input[type="text"]:focus {
-            border-color: var(--primary-color);
-        }
-        button {
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #1e4028;
-        }
-    </style>
+    
+    <!-- Primary Meta Tags -->
+    <title>Islamic Search Engine | محرك البحث الشرعي</title>
+    <meta name="title" content="Islamic Search Engine | محرك البحث الشرعي">
+    <meta name="description" content="محرك بحث مخصص للوصول السريع والآمن للمصادر الشرعية الموثوقة (فتاوى، قرآن، سنة، كتب) بدون إعلانات مسيئة وبحفظ كامل للخصوصية.">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahmed-roshdi.github.io/Islamic-Search-Engine/">
+    <meta property="og:title" content="Islamic Search Engine | محرك البحث الشرعي">
+    <meta property="og:description" content="محرك بحث مخصص للوصول السريع والآمن للمصادر الشرعية الموثوقة بدون إعلانات مسيئة.">
+    <!-- Note: Replace the image URL below with a real image link later -->
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Islamic+Search+Engine">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ahmed-roshdi.github.io/Islamic-Search-Engine/">
+    <meta property="twitter:title" content="Islamic Search Engine | محرك البحث الشرعي">
+    <meta property="twitter:description" content="محرك بحث مخصص للوصول السريع والآمن للمصادر الشرعية الموثوقة بدون إعلانات مسيئة.">
+    <meta property="twitter:image" content="https://via.placeholder.com/1200x630.png?text=Islamic+Search+Engine">
+
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>محرك البحث الشرعي الموثوق</h1>
-    
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="ابحث عن فتوى، حديث، أو حكم شرعي...">
-        <button id="searchButton">بحث</button>
+    <div class="container">
+        <h1>محرك البحث الشرعي الموثوق</h1>
+        <p class="subtitle">بحث آمن، دقيق، وخالٍ من الإعلانات في المصادر المعتمدة</p>
+        
+        <div class="controls-container">
+            <div class="control-group">
+                <label for="categorySelect">نطاق البحث:</label>
+                <select id="categorySelect">
+                    <option value="general">عام (جميع المصادر )</option>
+                    <option value="quran">القرآن الكريم والتفاسير</option>
+                    <option value="sunnah">السُنة النبويّة</option>
+                    <option value="books">الكتب والمراجع</option>
+                    <option value="fatwa">الفتاوى</option>
+                    <option value="scholars">مواقع ودروس المشايخ</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="engineSelect">محرك البحث:</label>
+                <select id="engineSelect">
+                    <option value="duckduckgo">DuckDuckGo (موصى به)</option>
+                    <option value="brave">Brave Search</option>
+                    <option value="startpage">Startpage</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحث عن فتوى، حديث، أو حكم شرعي...">
+            <button id="searchButton">بحث</button>
+        </div>
     </div>
 
-    <!-- Linking the external JavaScript file -->
+    <!-- Link to external JavaScript -->
     <script src="index.js"></script>
 </body>
 </html>

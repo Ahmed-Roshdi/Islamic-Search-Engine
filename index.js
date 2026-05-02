@@ -1,43 +1,83 @@
-// Define the whitelist of trusted Islamic domains
-const TRUSTED_DOMAINS = [
-    "islamqa.info",
-    "dorar.net",
-    "islamweb.net",
-    "binbaz.org.sa"
+// 1. Define domains for each category
+const DOMAINS = {
+    quran: [
+        "quran.ksu.edu.sa",
+        "tafsir.app",
+        "surahquran.com"
+    ],
+    sunnah: [
+        "sunnah.com",
+        "dorar.net"
+    ],
+    books: [
+        "shamela.ws",
+        "waqfeya.net",
+        "al-maktaba.org"
+    ],
+    fatwa: [
+        "islamqa.info",
+        "binbaz.org.sa",
+        "islamweb.net"
+    ],
+    scholars: [
+        "almunajjid.com",
+        "alathar.net",
+        "saaid.net"
+    ]
+};
+
+// Generate the 'general' category by combining all domains
+DOMAINS.general = [
+    ...DOMAINS.quran,
+    ...DOMAINS.sunnah,
+    ...DOMAINS.books,
+    ...DOMAINS.fatwa,
+    ...DOMAINS.scholars
 ];
 
-// Initialize event listeners once the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
+// 2. Define Search Engine Base URLs
+const SEARCH_ENGINES = {
+    duckduckgo: "https://duckduckgo.com/?q=",
+    brave: "https://search.brave.com/search?q=",
+    startpage: "https://www.startpage.com/sp/search?query="
+};
+
+// 3. Initialize Event Listeners
+document.addEventListener('DOMContentLoaded', ( ) => {
     const searchInput = document.getElementById('searchInput');
     const searchButton = document.getElementById('searchButton');
 
-    // Listen for 'Enter' key press in the input field
     searchInput.addEventListener('keypress', (event) => {
         if (event.key === 'Enter') {
             executeSearch();
         }
     });
 
-    // Listen for click on the search button
     searchButton.addEventListener('click', executeSearch);
 });
 
+// 4. Core Search Logic
 function executeSearch() {
     const searchInput = document.getElementById('searchInput');
-    const queryInput = searchInput.value.trim();
+    const categorySelect = document.getElementById('categorySelect');
+    const engineSelect = document.getElementById('engineSelect');
     
+    const queryInput = searchInput.value.trim();
     if (!queryInput) return;
 
-    // Build the advanced query with site operators
-    const siteQuery = TRUSTED_DOMAINS.map(domain => `site:${domain}`).join(' OR ');
+    // Get selected category domains
+    const selectedCategory = categorySelect.value;
+    const targetDomains = DOMAINS[selectedCategory];
+
+    // Build the site query string
+    const siteQuery = targetDomains.map(domain => `site:${domain}`).join(' OR ');
     const finalQuery = `(${siteQuery}) ${queryInput}`;
     
-    // Target a privacy-respecting search engine (DuckDuckGo)
-    const searchEngineUrl = "https://duckduckgo.com/";
+    // Get selected search engine URL
+    const selectedEngine = engineSelect.value;
+    const searchEngineBaseUrl = SEARCH_ENGINES[selectedEngine];
     
-    // Construct the final URL and redirect the user
-    const redirectUrl = `${searchEngineUrl}?q=${encodeURIComponent(finalQuery )}`;
-    
-    // Open results in a new tab
+    // Construct final URL and redirect
+    const redirectUrl = `${searchEngineBaseUrl}${encodeURIComponent(finalQuery)}`;
     window.open(redirectUrl, '_blank');
 }
