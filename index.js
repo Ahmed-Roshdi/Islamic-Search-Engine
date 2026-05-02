@@ -1,8 +1,10 @@
-// 1. Define domains for each category
+// 1. Define domains for each category (Updated List)
 const DOMAINS = {
     quran: [
         "quran.ksu.edu.sa",
         "tafsir.app",
+        "quranenc.com",
+        "quran.com",
         "surahquran.com"
     ],
     sunnah: [
@@ -20,9 +22,8 @@ const DOMAINS = {
         "islamweb.net"
     ],
     scholars: [
-        "almunajjid.com",
-        "alathar.net",
-        "saaid.net"
+        "islamway.net",
+        "ahmadalsayed.net"
     ]
 };
 
@@ -42,11 +43,32 @@ const SEARCH_ENGINES = {
     startpage: "https://www.startpage.com/sp/search?query="
 };
 
-// 3. Initialize Event Listeners
+// 3. Initialize Event Listeners & Theme
 document.addEventListener('DOMContentLoaded', ( ) => {
     const searchInput = document.getElementById('searchInput');
     const searchButton = document.getElementById('searchButton');
+    const themeToggleBtn = document.getElementById('themeToggle');
 
+    // --- Theme Management ---
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggleBtn.textContent = '☀️';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        let theme = 'light';
+        if (document.body.classList.contains('dark-mode')) {
+            theme = 'dark';
+            themeToggleBtn.textContent = '☀️';
+        } else {
+            themeToggleBtn.textContent = '🌙';
+        }
+        localStorage.setItem('theme', theme);
+    });
+
+    // --- Search Execution ---
     searchInput.addEventListener('keypress', (event) => {
         if (event.key === 'Enter') {
             executeSearch();

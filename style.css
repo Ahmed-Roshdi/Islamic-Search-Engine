@@ -1,10 +1,22 @@
 :root {
-    --primary-color: #1e5631; /* Deep Islamic Green */
+    --primary-color: #1e5631;
     --secondary-color: #4c9a2a;
     --bg-color: #f8f9fa;
     --card-bg: #ffffff;
     --text-color: #2d3436;
     --border-color: #dfe6e9;
+    --input-bg: #ffffff;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --primary-color: #4c9a2a;
+    --secondary-color: #1e5631;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #333333;
+    --input-bg: #2d2d2d;
 }
 
 * {
@@ -23,6 +35,25 @@ body {
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 5px;
+    transition: transform 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: transparent;
 }
 
 .container {
@@ -32,6 +63,7 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     width: 100%;
     max-width: 800px;
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 h1 {
@@ -69,19 +101,29 @@ h1 {
     font-size: 0.9rem;
 }
 
-select {
+select, input[type="text"] {
+    background-color: var(--input-bg);
+    color: var(--text-color);
     padding: 12px;
     border: 2px solid var(--border-color);
     border-radius: 8px;
     font-size: 1rem;
     outline: none;
-    background-color: #fff;
-    cursor: pointer;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }
 
-select:focus {
+select:focus, input[type="text"]:focus {
     border-color: var(--primary-color);
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 0 3px rgba(76, 154, 42, 0.1);
 }
 
 .search-container {
@@ -89,22 +131,7 @@ select:focus {
     gap: 10px;
 }
 
-input[type="text"] {
-    flex: 1;
-    padding: 15px;
-    font-size: 1.1rem;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-input[type="text"]:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(30, 86, 49, 0.1);
-}
-
-button {
+button#searchButton {
     padding: 15px 35px;
     font-size: 1.1rem;
     background-color: var(--primary-color);
@@ -116,20 +143,19 @@ button {
     transition: background-color 0.3s, transform 0.1s;
 }
 
-button:hover {
+button#searchButton:hover {
     background-color: var(--secondary-color);
 }
 
-button:active {
+button#searchButton:active {
     transform: scale(0.98);
 }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
     .search-container {
         flex-direction: column;
     }
-    button {
+    button#searchButton {
         width: 100%;
     }
 }
